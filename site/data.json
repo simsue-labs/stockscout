@@ -1,0 +1,237 @@
+{
+  "generatedAt": "2026-12-10T11:06:04.219Z",
+  "chain": "base",
+  "tickersScanned": 29,
+  "tokensFound": 8,
+  "verdicts": {
+    "likely_impostor": 6,
+    "unverified": 2,
+    "no_issuer_evidence": 0,
+    "known_issuer": 0
+  },
+  "tokens": [
+    {
+      "ticker": "UBER",
+      "company": "Uber",
+      "address": "0xADF5B484D2cB03dbaAE8F569D182b5Dd9A147589",
+      "dex": "uniswap",
+      "pairAddress": "0x8dFF12F114280Fcd876ab84a0aa4DBA7CAf620f9",
+      "priceUsd": 0.000003975,
+      "liquidityUsd": 3367.18,
+      "volume24hUsd": 539.41,
+      "dexSymbol": "NICEGUI",
+      "dexName": "NICEGUI github.com/zauberzeug/NICEGUI",
+      "url": "https://dexscreener.com/base/0x8dff12f114280fcd876ab84a0aa4dba7caf620f9",
+      "onchain": {
+        "name": "NICEGUI github.com/zauberzeug/NICEGUI",
+        "symbol": "NICEGUI",
+        "totalSupplyRaw": "1000000000000000"
+      },
+      "underlying": null,
+      "riskScore": 90,
+      "verdict": "likely_impostor",
+      "flags": [
+        "thin_liquidity",
+        "no_24h_volume",
+        "name_does_not_match_issuer",
+        "supply_over_1e15"
+      ],
+      "pegRatio": null
+    },
+    {
+      "ticker": "SHOP",
+      "company": "Shopify",
+      "address": "0xb200000000000000000000605ac6d7e7EeD88501",
+      "dex": "uniswap",
+      "pairAddress": "0x5ceac6fd9363c099416d01b7c50e863f2061f8b801e056f5d3c574e701bd7948",
+      "priceUsd": 0.000005433,
+      "liquidityUsd": 5308.29,
+      "volume24hUsd": 10.77,
+      "dexSymbol": "SHOP",
+      "dexName": "Sweatshop",
+      "url": "https://dexscreener.com/base/0x5ceac6fd9363c099416d01b7c50e863f2061f8b801e056f5d3c574e701bd7948",
+      "onchain": {
+        "name": "Sweatshop",
+        "symbol": "SHOP",
+        "totalSupplyRaw": "1000000000000000000000000000"
+      },
+      "underlying": null,
+      "riskScore": 90,
+      "verdict": "likely_impostor",
+      "flags": [
+        "thin_liquidity",
+        "no_24h_volume",
+        "name_does_not_match_issuer",
+        "supply_over_1e15"
+      ],
+      "pegRatio": null
+    },
+    {
+      "ticker": "PYPL",
+      "company": "PayPal",
+      "address": "0xb200000000000000000000450ad3abE5d4846c6E",
+      "dex": "aero",
+      "pairAddress": "0x0FBF759614b9B6BBC5B17896f57689F6111D70A6",
+      "priceUsd": 56.64,
+      "liquidityUsd": 176.65,
+      "volume24hUsd": 15.08,
+      "dexSymbol": "PYPLc",
+      "dexName": "PayPal Holdings, Inc.",
+      "url": "https://dexscreener.com/base/0x0fbf759614b9b6bbc5b17896f57689f6111d70a6",
+      "onchain": {
+        "name": "PayPal Holdings, Inc.",
+        "symbol": "PYPLc",
+        "totalSupplyRaw": "61506274496"
+      },
+      "underlying": null,
+      "riskScore": 85,
+      "verdict": "likely_impostor",
+      "flags": [
+        "thin_liquidity",
+        "no_24h_volume",
+        "name_does_not_match_issuer"
+      ],
+      "pegRatio": null
+    },
+    {
+      "ticker": "COIN",
+      "company": "Coinbase",
+      "address": "0x8e16D46Cb2dA01cdD49601ec73d7B0344969Ae33",
+      "dex": "uniswap",
+      "pairAddress": "0x5122E02898Ece3BC62dF8c1efDb29A9e914244D3",
+      "priceUsd": 3.389e-7,
+      "liquidityUsd": 66562.8,
+      "volume24hUsd": 119.48,
+      "dexSymbol": "coin",
+      "dexName": "coin",
+      "url": "https://dexscreener.com/base/0x5122e02898ece3bc62df8c1efdb29a9e914244d3",
+      "onchain": {
+        "name": "coin",
+        "symbol": "coin",
+        "totalSupplyRaw": "100000000000000000000000000000"
+      },
+      "underlying": null,
+      "riskScore": 80,
+      "verdict": "likely_impostor",
+      "flags": [
+        "low_liquidity",
+        "no_24h_volume",
+        "name_does_not_match_issuer",
+        "non_equity_naming",
+        "supply_over_1e15"
+      ],
+      "pegRatio": null
+    },
+    {
+      "ticker": "MSTR",
+      "company": "Strategy",
+      "address": "0x5cB370837f7e282A6C2472709d0B486680ef26F8",
+      "dex": "uniswap",
+      "pairAddress": "0x99272d42205a06d60b0bcb2f862234ba004a8fed3c4b9276f76121c78a1b3fe6",
+      "priceUsd": 0.002846,
+      "liquidityUsd": 7557.31,
+      "volume24hUsd": 14.22,
+      "dexSymbol": "MSTR",
+      "dexName": "Moon Strategy",
+      "url": "https://dexscreener.com/base/0x99272d42205a06d60b0bcb2f862234ba004a8fed3c4b9276f76121c78a1b3fe6",
+      "onchain": {
+        "name": "Moon Strategy",
+        "symbol": "MSTR",
+        "totalSupplyRaw": "10411506370763920922122186"
+      },
+      "underlying": null,
+      "riskScore": 65,
+      "verdict": "likely_impostor",
+      "flags": [
+        "thin_liquidity",
+        "no_24h_volume",
+        "supply_over_1e15"
+      ],
+      "pegRatio": null
+    },
+    {
+      "ticker": "META",
+      "company": "Meta Platforms",
+      "address": "0xB200000000000000000000BD2E4630F7C783805A",
+      "dex": "uniswap",
+      "pairAddress": "0xabdb9480cef5314fba58eeb41d00612875c8355bcfb96f2478035b7bbf36eab3",
+      "priceUsd": 0.0003852,
+      "liquidityUsd": 308183.47,
+      "volume24hUsd": 0.02,
+      "dexSymbol": "META",
+      "dexName": "MetaverseAI",
+      "url": "https://dexscreener.com/base/0xabdb9480cef5314fba58eeb41d00612875c8355bcfb96f2478035b7bbf36eab3",
+      "onchain": {
+        "name": "MetaverseAI",
+        "symbol": "META",
+        "totalSupplyRaw": "1000000000000000000000000000"
+      },
+      "underlying": null,
+      "riskScore": 60,
+      "verdict": "likely_impostor",
+      "flags": [
+        "no_24h_volume",
+        "name_does_not_match_issuer",
+        "non_equity_naming",
+        "supply_over_1e15"
+      ],
+      "pegRatio": null
+    },
+    {
+      "ticker": "DIS",
+      "company": "Disney",
+      "address": "0xb200000000000000000000397293Cb8cda9a10c5",
+      "dex": "aero",
+      "pairAddress": "0x2836e062a3fe75943a7F4A552E2365b98E414E75",
+      "priceUsd": 729.41,
+      "liquidityUsd": 1093881.07,
+      "volume24hUsd": 21641425.35,
+      "dexSymbol": "SNDKc",
+      "dexName": "Sandisk Corporation",
+      "url": "https://dexscreener.com/base/0x2836e062a3fe75943a7f4a552e2365b98e414e75",
+      "onchain": {
+        "name": "Sandisk Corporation",
+        "symbol": "SNDKc",
+        "totalSupplyRaw": "264878853669"
+      },
+      "underlying": null,
+      "riskScore": 25,
+      "verdict": "unverified",
+      "flags": [
+        "name_does_not_match_issuer"
+      ],
+      "pegRatio": null
+    },
+    {
+      "ticker": "WMT",
+      "company": "Walmart",
+      "address": "0x3e31966d4f81C72D2a55310A6365A56A4393E98D",
+      "dex": "hydrex",
+      "pairAddress": "0x18c772b1e324256d4eAe3D444AeD7E856a6D86e2",
+      "priceUsd": 0.01505,
+      "liquidityUsd": 252483.48,
+      "volume24hUsd": 24726.9,
+      "dexSymbol": "WMTX",
+      "dexName": "WorldMobileToken",
+      "url": "https://dexscreener.com/base/0x18c772b1e324256d4eae3d444aed7e856a6d86e2",
+      "onchain": {
+        "name": "WorldMobileToken",
+        "symbol": "WMTX",
+        "totalSupplyRaw": "258041669397878"
+      },
+      "underlying": null,
+      "riskScore": 25,
+      "verdict": "unverified",
+      "flags": [
+        "name_does_not_match_issuer"
+      ],
+      "pegRatio": null
+    }
+  ],
+  "attestation": {
+    "algorithm": "ed25519",
+    "signerFingerprint": "132a7d408baebafe939fe7a2e219881c8e98fda3",
+    "signature": "5AmEaneFR7DO5U1Hp5W1NO8n2pAp84bjCFBeOAirsKqahJ4Ij5CSmT0IhcBByNxeG+P9rB/cOnPEp3QUB66XBQ==",
+    "note": "signature covers generatedAt, verdict counts and [ticker,address,verdict,risk] tuples"
+  }
+}

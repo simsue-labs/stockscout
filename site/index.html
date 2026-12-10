@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockScout — ticker audit for tokenized equities on Base</title>
+<style>
+  :root{--bg:#070a0f;--panel:#0e141c;--line:#1b2533;--fg:#e6edf7;--mut:#8ea3bd;--good:#34d399;--warn:#fbbf24;--bad:#f87171;--acc:#60a5fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 70% -10%,#101d2c 0%,var(--bg) 60%);color:var(--fg);font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:48px 20px 64px}
+  .tag{display:inline-block;border:1px solid var(--line);color:var(--acc);border-radius:999px;padding:4px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 8px;letter-spacing:-.02em}
+  h1 span{color:var(--acc)}
+  p.lead{color:var(--mut);max-width:72ch;margin:0}
+  .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:26px 0 8px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
+  .card b{display:block;font-size:26px;line-height:1.2}
+  .card small{color:var(--mut);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .bad b{color:var(--bad)} .warn b{color:var(--warn)} .good b{color:var(--good)}
+  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+  th{color:var(--mut);text-align:left;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);padding:10px 8px}
+  td{border-bottom:1px solid #131b26;padding:11px 8px;vertical-align:top}
+  tr:hover td{background:#0c121a}
+  .pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;border:1px solid}
+  .p-impostor{color:var(--bad);border-color:#5b2a2a;background:#1a0f10}
+  .p-unverified{color:var(--warn);border-color:#5a4520;background:#171208}
+  .p-known{color:var(--good);border-color:#1f4f3b;background:#0a1712}
+  .p-none{color:var(--mut);border-color:#26303d;background:#0d131a}
+  code{font:12px ui-monospace,Menlo,monospace;color:#b9cfea;word-break:break-all}
+  .flags{color:var(--mut);font-size:12px}
+  section{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+  h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+  ul{color:var(--mut)}
+  footer{margin-top:36px;color:#5d6f86;font-size:12px}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag" id="tagline">Base · tokenized equities · agent audit</span>
+  <h1>StockScout — <span>audit the ticker before you touch it</span></h1>
+  <p class="lead">Anyone can deploy a token called AAPL or MSTR on Base. StockScout is an agent that scans Base pairs for tokens wearing stock tickers, reads each contract's on-chain name and supply, and scores how far the token is from what its ticker claims. It publishes one signed brief per run.</p>
+
+  <div class="cards" id="cards"></div>
+
+  <table id="tbl">
+    <thead>
+      <tr><th>Ticker</th><th>Token on Base</th><th>Liquidity</th><th>24h vol</th><th>Verdict</th><th>Risk</th><th>Signals</th></tr>
+    </thead>
+    <tbody><tr><td colspan="7">loading…</td></tr></tbody>
+  </table>
+
+  <section>
+    <h2>How the score works</h2>
+    <ul>
+      <li><b>Liquidity / volume</b> — under $10k liquidity adds 40 risk points; under $100k adds 20; no 24h volume adds 20.</li>
+      <li><b>Issuer naming</b> — the on-chain name is compared with the company the ticker belongs to. A mismatch (or a name like "Moon Strategy" for MSTR) adds 25–35.</li>
+      <li><b>Supply sanity</b> — supply above 10<sup>15</sup> units adds 5; unreadable ERC-20 metadata adds 10.</li>
+      <li><b>Underlying distance</b> — where a reference quote is available, a price far from the underlying adds 10.</li>
+      <li><b>Verdict</b> — ≥55 likely impostor · ≥25 unverified · otherwise no issuer evidence. A token from a known issuer family is marked <code>known_issuer</code> regardless of score.</li>
+    </ul>
+    <p class="lead">A token is never called "safe" here. The strongest label this agent gives is <code>no_issuer_evidence</code>, because absence of red flags is not proof of an issuer relationship — and no token in this run had one.</p>
+  </section>
+
+  <section>
+    <h2>Why this matters on Base right now</h2>
+    <p class="lead">Tokenized equity is the season's theme, and tickers are the easiest thing to copy. A trader who sees "MSTR" in a wallet or a DEX listing has no cheap way to check whether the contract behind it has anything to do with Strategy. StockScout turns that check into one number and one sentence, and re-runs it on a schedule so the answer stays current.</p>
+  </section>
+
+  <footer id="foot">Loading brief…</footer>
+</div>
+
+<script>
+const fmt = (n) => n >= 1e6 ? '$' + (n/1e6).toFixed(2) + 'M' : n >= 1e3 ? '$' + (n/1e3).toFixed(1) + 'k' : '$' + Math.round(n);
+const cls = (v) => v === 'likely_impostor' ? 'p-impostor' : v === 'unverified' ? 'p-unverified' : v === 'known_issuer' ? 'p-known' : 'p-none';
+
+fetch('data.json').then(r => r.json()).then(d => {
+  const v = d.verdicts;
+  document.getElementById('cards').innerHTML = [
+    ['Tokens found', d.tokensFound, ''],
+    ['Likely impostor', v.likely_impostor, 'bad'],
+    ['Unverified', v.unverified, 'warn'],
+    ['Known issuer', v.known_issuer, 'good'],
+    ['Tickers scanned', d.tickersScanned, ''],
+  ].map(([label, val, k]) => `<div class="card ${k}"><b>${val}</b><small>${label}</small></div>`).join('');
+
+  document.querySelector('#tbl tbody').innerHTML = d.tokens.map(t => `
+    <tr>
+      <td><b>${t.ticker}</b><br><span class="flags">${t.company}</span></td>
+      <td>${t.onchain?.name || t.dexName || '—'}<br><code>${t.address.slice(0,10)}…${t.address.slice(-6)}</code></td>
+      <td>${fmt(t.liquidityUsd)}</td>
+      <td>${fmt(t.volume24hUsd)}</td>
+      <td><span class="pill ${cls(t.verdict)}">${t.verdict.replace('_',' ')}</span></td>
+      <td>${t.riskScore}</td>
+      <td class="flags">${t.flags.join('<br>') || '—'}</td>
+    </tr>`).join('');
+
+  document.getElementById('foot').innerHTML =
+    `Brief generated <b>${new Date(d.generatedAt).toUTCString()}</b> · chain ${d.chain} · ${d.tokensFound} tokens across ${d.tickersScanned} tickers · attestation ed25519 fingerprint <code>${d.attestation.signerFingerprint}</code><br>
+     Data: DexScreener public pairs API (Base) · Base mainnet RPC for ERC-20 metadata · stooq reference quotes. Tokens with no Base pair carrying the ticker are not listed; this is a screen, not due diligence.`;
+}).catch(e => { document.getElementById('foot').textContent = 'Failed to load data.json: ' + e; });
+</script>
+</body>
+</html>
