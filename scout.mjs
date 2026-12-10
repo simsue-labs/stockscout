@@ -10,6 +10,13 @@ const TICKERS = {
   JPM: 'JPMorgan', XOM: 'Exxon Mobil', GME: 'GameStop', BRK: 'Berkshire Hathaway',
   UBER: 'Uber', SHOP: 'Shopify', SQ: 'Block', PYPL: 'PayPal', DIS: 'Disney', BA: 'Boeing',
   V: 'Visa', MA: 'Mastercard', WMT: 'Walmart', KO: 'Coca-Cola', PEP: 'PepsiCo',
+  ORCL: 'Oracle', CRM: 'Salesforce', ADBE: 'Adobe', AVGO: 'Broadcom', QCOM: 'Qualcomm',
+  INTC: 'Intel', MU: 'Micron', TSM: 'TSMC', BABA: 'Alibaba', NKE: 'Nike', SBUX: 'Starbucks',
+  MCD: 'McDonald\'s', JNJ: 'Johnson & Johnson', PFE: 'Pfizer', LLY: 'Eli Lilly', UNH: 'UnitedHealth',
+  GS: 'Goldman Sachs', BAC: 'Bank of America', WFC: 'Wells Fargo', CVX: 'Chevron', T: 'AT&T',
+  VZ: 'Verizon', TMUS: 'T-Mobile', F: 'Ford', GM: 'General Motors', RIVN: 'Rivian', LCID: 'Lucid',
+  HOOD: 'Robinhood', SOFI: 'SoFi', RBLX: 'Roblox', U: 'Unity', SNAP: 'Snap', PINS: 'Pinterest',
+  SPOT: 'Spotify', ABNB: 'Airbnb', UBERX: 'Uber',
 };
 
 const RPC = process.env.BASE_RPC || 'https://mainnet.base.org';

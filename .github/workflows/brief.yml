@@ -1,0 +1,24 @@
+name: daily-brief
+on:
+  schedule:
+    - cron: '10 0 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scout.mjs
+      - run: node brief.mjs
+      - run: cp data.json site/data.json && cp BRIEF.md site/BRIEF.md
+      - name: commit
+        run: |
+          git config user.name "stockscout-agent"
+          git config user.email "agent@stockscout.local"
+          git add data.json data.prev.json BRIEF.md site/data.json site/BRIEF.md
+          git diff --staged --quiet || git commit -m "brief: $(date -u +%F)"
+          git push

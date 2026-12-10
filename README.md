@@ -31,10 +31,11 @@ The agent never calls a token safe. The best verdict it can give without an issu
 
 ## Run of 2026-12-10 (Base mainnet)
 
-29 tickers scanned → 8 tokens with a Base pair:
+65 tickers scanned → 18 tokens with a Base pair (top 8 by risk):
 
 | Ticker | On-chain name | Liquidity | Verdict | Risk |
 |---|---|---|---|---|
+| PINS | CPPINSIGHTS github.com/andreasfertig/CPPINSIGHTS | $4.3k | likely_impostor | 90 |
 | UBER | NICEGUI github.com/zauberzeug/NICEGUI | $3.4k | likely_impostor | 90 |
 | SHOP | Sweatshop | $5.3k | likely_impostor | 90 |
 | PYPL | PayPal Holdings, Inc. | $177 | likely_impostor | 85 |
@@ -43,8 +44,14 @@ The agent never calls a token safe. The best verdict it can give without an issu
 | META | MetaverseAI | $308k | likely_impostor | 60 |
 | DIS | Sandisk Corporation | $1.09M | unverified | 25 |
 | WMT | WorldMobileToken | $252k | unverified | 25 |
+| JPM | JPmorgan Dollar | $32k | likely_impostor | 70 |
+| LLY | Sally | $78k | likely_impostor | 70 |
 
-Six of eight ticker tokens on Base in this run are likely impostors by name, supply or liquidity. None carried issuer evidence.
+11 of 18 ticker tokens on Base in this run are likely impostors by name, supply or liquidity; none carried issuer evidence. The daily GitHub Action re-runs the screen at 00:10 UTC and commits `BRIEF.md`.
+
+## Daily brief
+
+`BRIEF.md` is regenerated on every run and diffs against the previous snapshot (NEW / CHANGED / GONE). A scheduled GitHub Action commits it at 00:10 UTC.
 
 ## Run it
 
