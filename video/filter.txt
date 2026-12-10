@@ -1,0 +1,7 @@
+[1:v]crop=1340:754:600:40,scale=1280:720,setsar=1[v1];
+[2:v]crop=1340:754:600:40,scale=1280:720,setsar=1[v2];
+[0:v]drawtext=fontfile=/usr/share/fonts/truetype/freefont/FreeSansBold.ttf:text='StockScout':fontcolor=0x60a5fa:fontsize=64:x=(w-text_w)/2:y=260,drawtext=fontfile=/usr/share/fonts/truetype/freefont/FreeSansBold.ttf:text='audit the ticker before you touch it':fontcolor=0x8ea3bd:fontsize=28:x=(w-text_w)/2:y=345,drawtext=fontfile=/usr/share/fonts/truetype/freefont/FreeSansBold.ttf:text='Base mainnet · 29 tickers · 8 tokens · 6 likely impostors':fontcolor=0xdbe4f0:fontsize=20:x=(w-text_w)/2:y=400[t0];
+[3:v]drawtext=fontfile=/usr/share/fonts/truetype/freefont/FreeSansBold.ttf:text='live at stockscout-base.netlify.app':fontcolor=0x60a5fa:fontsize=32:x=(w-text_w)/2:y=315,drawtext=fontfile=/usr/share/fonts/truetype/freefont/FreeSansBold.ttf:text='github.com/simsue-labs/stockscout':fontcolor=0x8ea3bd:fontsize=22:x=(w-text_w)/2:y=370,drawtext=fontfile=/usr/share/fonts/truetype/freefont/FreeSansBold.ttf:text='Built for the Base Builder Quest - Stocks Maxxing Season':fontcolor=0x5d6f86:fontsize=18:x=(w-text_w)/2:y=430[t3];
+[t0][v1]xfade=transition=fade:duration=0.6:offset=3.4[x1];
+[x1][v2]xfade=transition=fade:duration=0.6:offset=9.0[x2];
+[x2][t3]xfade=transition=fade:duration=0.6:offset=14.6[x3]
